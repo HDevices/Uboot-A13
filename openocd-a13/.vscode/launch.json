@@ -1,0 +1,35 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "A13: Cargar SPL y depurar U-Boot",
+            "type": "cortex-debug",
+            "request": "attach",
+            "cwd": "${workspaceFolder}/../u-boot",
+            "executable": "${workspaceFolder}/../u-boot/u-boot",
+            "preLaunchTask": "Compilar U-Boot A13",
+            "servertype": "external",
+            "gdbTarget": "localhost:3333",
+            "gdbPath": "gdb",
+            "debuggerArgs": [
+                "-ex",
+                "set architecture arm",
+                "-ex",
+                "set remotetimeout 60"
+            ],
+            "postAttachCommands": [
+                "monitor halt",
+                "symbol-file ${workspaceFolder}/../u-boot/spl/u-boot-spl",
+                "restore ${workspaceFolder}/../u-boot/spl/u-boot-spl.bin binary 0x00000060",
+                "break *board_init_r",
+                "set $pc = _start",
+                "continue",
+                "restore ${workspaceFolder}/../u-boot/u-boot.bin binary 0x4a000000",
+                "symbol-file ${workspaceFolder}/../u-boot/u-boot",
+                "set $pc = _start",
+                "continue"
+            ],
+            "showDevDebugOutput": "raw"
+        }
+    ]
+}

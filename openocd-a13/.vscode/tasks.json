@@ -1,0 +1,30 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compilar U-Boot A13",
+            "type": "shell",
+            "command": "make -C \"${workspaceFolder}/../u-boot\" CROSS_COMPILE=arm-none-eabi- -j4",
+            "options": {
+                "cwd": "${workspaceFolder}/../u-boot"
+            },
+            "problemMatcher": [
+                "$gcc",
+                "$clang"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Limpiar U-Boot A13",
+            "type": "shell",
+            "command": "make -C \"${workspaceFolder}/../u-boot\" CROSS_COMPILE=arm-none-eabi- clean",
+            "options": {
+                "cwd": "${workspaceFolder}/../u-boot"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
